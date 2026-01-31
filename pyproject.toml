@@ -1,0 +1,74 @@
+[project]
+name = "luiggiproject"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.0.1",
+    "django-stubs-ext>=5.2.9",
+    "faker>=40.1.2",
+    "geocoder>=1.38.1",
+    "psycopg[binary]>=3.3.2",
+    "python-dotenv>=1.2.1",
+    "pytz>=2025.2",
+    "questionary>=2.1.1",
+    "requests>=2.32.5",
+    "rich>=14.3.1",
+    "timezonefinder>=8.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.14",
+    "ty>=0.0.14",
+]
+
+
+[tool.ruff]
+line-length = 120
+
+exclude = [
+  "**/migrations/*",
+  "**/templates/*",
+  ".venv",
+  "test*.py",
+]
+
+[tool.ruff.lint]
+ignore = [
+  "F401", # Unused import
+  "E701", # Multiple statements on one line
+  "TD003", # Missing issue link
+  "ANN401",
+  "T201", # print found
+]
+
+select = [
+  "I", # isort
+  "E", "W", # pycodestyle
+  "F", # pyflakes
+  "B", # flakes8-bugbear
+  "TD", # flake8-todo
+  "DJ", # flake8-django
+  "DTZ", # flake8-datetimez
+  "T20", # flake8-print # En un futuro
+  "PYI", # flake8-pyi
+  "ANN", # flake8-annotations
+]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.src]
+exclude = [
+  ".venv/",
+  ".ruff_cache/",
+  "**/templates/**", 
+  ]
+  
